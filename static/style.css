@@ -1,0 +1,27 @@
+/* 3D 不規則旋轉動畫 (加速版) */
+@keyframes spin3d {
+    0%   { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1); }
+    25%  { transform: rotateX(180deg) rotateY(60deg) rotateZ(45deg) scale(1.2); }
+    50%  { transform: rotateX(360deg) rotateY(180deg) rotateZ(90deg) scale(1.4); }
+    75%  { transform: rotateX(540deg) rotateY(300deg) rotateZ(135deg) scale(1.2); }
+    100% { transform: rotateX(720deg) rotateY(360deg) rotateZ(180deg) scale(1); }
+}
+
+/* 整個畫面底部黑色 */
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: black;   /* 背景黑色 */
+}
+
+/* 旋轉 A 樣式 */
+.rotating-a {
+    font-size: 200px;
+    font-weight: bold;
+    color: #ff5555;
+    animation: spin3d 4s cubic-bezier(0.7, 0.05, 1, 0.5) infinite; 
+    transform-style: preserve-3d;
+}
