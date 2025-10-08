@@ -7,21 +7,32 @@
     100% { transform: rotateX(720deg) rotateY(360deg) rotateZ(180deg) scale(1); }
 }
 
-/* 整個畫面底部黑色 */
+/* 全畫面白底、置中 */
 body {
     margin: 0;
     height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    background: black;   /* 背景黑色 */
+    background: white;          /* ✅ 背景改為白色 */
+    color: #222;                /* ✅ 文字顏色調深以適配白底 */
+    font-family: "Microsoft JhengHei", sans-serif;
 }
 
 /* 旋轉 A 樣式 */
 .rotating-a {
     font-size: 200px;
     font-weight: bold;
-    color: #ff5555;
+    color: #ff3333;             /* ✅ 紅色更亮一些 */
     animation: spin3d 4s cubic-bezier(0.7, 0.05, 1, 0.5) infinite; 
     transform-style: preserve-3d;
+}
+
+/* 連結顏色在白底上更明顯 */
+a {
+    color: #0066cc;
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
 }
