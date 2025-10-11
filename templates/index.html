@@ -4,46 +4,10 @@
     <meta charset="UTF-8">
     <title>{{ title }}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <style>
-        /* 按鈕區塊位置 */
-        .top-buttons {
-            position: absolute;
-            top: 20px;
-            right: 30px;
-        }
-
-        /* 按鈕樣式 */
-        .btn {
-            background-color: #007BFF;
-            color: white;
-            padding: 8px 16px;
-            border: none;
-            border-radius: 6px;
-            margin-left: 6px;
-            cursor: pointer;
-            font-size: 15px;
-        }
-
-        .btn:hover {
-            background-color: #0056b3;
-        }
-
-        /* 頁面底部文字 */
-        .bottom-text {
-            position: absolute;
-            bottom: 40px;
-            width: 100%;
-            text-align: center;
-            color: #333;
-            font-family: "Microsoft JhengHei", sans-serif;
-        }
-    </style>
 </head>
 <body>
-    <!-- 旋轉的 A -->
     <div class="rotating-a">A</div>
 
-    <!-- 🔹 登入 / 註冊 / 登出 按鈕 -->
     <div class="top-buttons">
         {% if session.username %}
             <form action="{{ url_for('logout') }}" method="get" style="display:inline;">
@@ -59,10 +23,11 @@
         {% endif %}
     </div>
 
-    <!-- 底部歡迎文字 -->
     <div class="bottom-text">
         <h2>{{ message }}</h2>
         <p>這是 Flask + SQLite + JSON + 登入註冊 的動態範例</p>
     </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>
