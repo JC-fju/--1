@@ -24,7 +24,7 @@ body {
     font-size: 200px;
     font-weight: bold;
     color: #ff3333;             /* ✅ 紅色更亮一些 */
-    animation: spin3d 4s cubic-bezier(0.7, 0.05, 1, 0.5) infinite; 
+    animation: spin3d 4s cubic-bezier(0.7, 0.05, 1, 0.5) infinite;
     transform-style: preserve-3d;
 }
 
@@ -35,4 +35,37 @@ a {
 }
 a:hover {
     text-decoration: underline;
+}
+
+/* 按鈕區塊位置 */
+.top-buttons {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+}
+
+/* 按鈕樣式 */
+.btn {
+    background-color: #007BFF;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    margin-left: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.btn:hover {
+    background-color: #0056b3;
+}
+
+/* 頁面底部文字 */
+.bottom-text {
+    position: absolute;
+    bottom: 40px;
+    width: 100%;
+    text-align: center;
+    color: #333;
+    font-family: "Microsoft JhengHei", sans-serif;
 }

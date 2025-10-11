@@ -4,15 +4,14 @@ import sqlite3, json, os
 app = Flask(__name__)
 app.secret_key = "super-secret-key"
 
-# === 建立資料夾 ===
+# 建立資料夾
 os.makedirs("database", exist_ok=True)
 os.makedirs("data", exist_ok=True)
 
 DB_PATH = "database/users.db"
 CONFIG_PATH = "data/config.json"
 
-
-# === 初始化資料庫 ===
+# 初始化資料庫
 def init_db():
     conn = sqlite3.connect(DB_PATH)
     cur = conn.cursor()
@@ -28,15 +27,13 @@ def init_db():
 
 init_db()
 
-
-# === 首頁 ===
+# 首頁
 @app.route("/")
-def index():
+def home():
     user = session.get("username", "訪客")
-    return render_template("index.html", title="首頁", message=f"嗨，{user}！歡迎光臨 Flask 動態網站！")
+    return render_template("index.html", title="首頁", message=f"歡迎回來，{user}！")
 
-
-# === 登入頁 ===
+# 登入
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
@@ -51,13 +48,12 @@ def login():
 
         if user:
             session["username"] = username
-            return redirect(url_for("index"))
+            return redirect(url_for("home"))
         else:
-            return render_template("login.html", error="帳號或密碼錯誤")
+            return render_template("login.html", error="帳號或密碼錯誤！")
     return render_template("login.html")
 
-
-# === 註冊頁 ===
+# 註冊
 @app.route("/register", methods=["GET", "POST"])
 def register():
     if request.method == "POST":
@@ -71,29 +67,27 @@ def register():
             conn.commit()
         except sqlite3.IntegrityError:
             conn.close()
-            return render_template("register.html", error="此帳號已存在")
+            return render_template("register.html", error="此帳號已存在！")
         conn.close()
         return redirect(url_for("login"))
     return render_template("register.html")
 
-
-# === 登出 ===
+# 登出
 @app.route("/logout")
 def logout():
     session.clear()
-    return redirect(url_for("index"))
+    return redirect(url_for("home"))
 
-
-# === JSON API (提供設定檔資料) ===
+# JSON 設定
 @app.route("/api/config")
 def api_config():
     if not os.path.exists(CONFIG_PATH):
+        default_data = {"site_name": "我的網站", "version": "1.0"}
         with open(CONFIG_PATH, "w", encoding="utf-8") as f:
-            json.dump({"site_name": "我的動態網站", "version": "1.0"}, f, ensure_ascii=False, indent=2)
+            json.dump(default_data, f, ensure_ascii=False, indent=2)
     with open(CONFIG_PATH, "r", encoding="utf-8") as f:
         data = json.load(f)
     return jsonify(data)
-
 
 if __name__ == "__main__":
     app.run(debug=True)
